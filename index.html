@@ -88,7 +88,7 @@ section.first{border-top:0;padding-top:48px;padding-bottom:48px}
 .facts .k{color:var(--forest)}
 
 /* timeline */
-section.tlsec{background:#fff}
+section.tlsec,#summary,#how,#deliverables{background:#fff}
 .tlwrap{overflow-x:auto;margin-top:24px;border:1px solid var(--t2);border-radius:14px;background:var(--paper)}
 .tl{min-width:960px;padding:18px 22px 20px}
 .tr{display:grid;grid-template-columns:250px 1fr;align-items:center;min-height:44px;border-top:1px solid var(--t2);transition:opacity .25s}
@@ -116,6 +116,15 @@ section.tlsec{background:#fff}
 .tm.ms i{background:var(--pine)}
 .tm em{position:absolute;top:13px;left:12px;font:700 12px/18px var(--f);font-style:normal;color:var(--ink);white-space:nowrap}
 .tm.l em{left:auto;right:12px}
+.tl-l b .tn{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--pine);color:#fff;font:700 11px/20px var(--f);font-style:normal;text-align:center;margin-right:7px;vertical-align:1px}
+.tl-l b .tn.o{background:var(--t3);color:var(--ink)}
+.tb.frv{background:#fff;border:1.5px dashed var(--pine);color:var(--pine);line-height:21px}
+.tb.fade{background:linear-gradient(90deg,var(--forest) 55%,rgba(74,107,66,0));border-radius:6px 0 0 6px}
+.tb.op{background:linear-gradient(90deg,var(--t3) 50%,rgba(0,0,0,0));color:var(--ink);border-radius:6px 0 0 6px}
+.tm.gate i{transform:none;background:var(--ink);border-color:var(--ink);border-radius:2px}
+.tm.gate em{color:var(--ink)}
+.tline.gate{border-left:2px dashed var(--ink);opacity:.5;z-index:1}
+.tr.shift .tl-t .tb,.tr.shift .tl-t .tm{transition:left .35s}
 .tlegend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:12px;color:var(--forest)}
 .tlegend span{display:inline-flex;align-items:center;gap:6px}
 .tlegend i{display:inline-block;width:18px;height:10px;border-radius:3px}
@@ -263,7 +272,8 @@ footer img{width:160px;height:auto;flex:none}
 .tbc{display:inline-block;background:#FFE58A;color:#3A3000;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.6;vertical-align:middle}
 .card .p{overflow-wrap:anywhere}
 .steps.three,.opts.three{grid-template-columns:repeat(3,1fr)}
-@media screen and (max-width:900px){.steps,.steps.three,.opts.three{grid-template-columns:1fr}}
+@media screen and (max-width:900px){.steps,.steps.three,.opts.three{grid-template-columns:1fr}.steps.six{grid-template-columns:repeat(2,1fr)}}
+@media screen and (max-width:600px){.steps.six{grid-template-columns:1fr}}
 @media print{.steps div{break-inside:avoid}.steps{grid-template-columns:repeat(5,1fr)}.steps.three,.steps.six{grid-template-columns:repeat(3,1fr)}}
 @media screen and (max-width:900px){
   .badge.ph{display:none}
@@ -511,16 +521,16 @@ footer img{width:160px;height:auto;flex:none}
   <div class="wrap">
     <h2><span class="no">07</span>Programme</h2>
     <p>Dates will be agreed with FRV's O&amp;M team to suit site operations. The timing of the repowering itself is set out in the plan FRV presents to the SPV's shareholders.</p>
-        <div class="tlwrap"><div class="tl" id="tl"><div class="tr thead"><div class="tl-l"></div><div class="tl-t"><span class="tmo" style="left:0.0%">Wk 0</span><span class="tmo" style="left:7.69%">Wk 2</span><span class="tmo" style="left:15.38%">Wk 4</span><span class="tmo" style="left:23.08%">Wk 6</span><span class="tmo" style="left:30.77%">Wk 8</span><span class="tmo" style="left:38.46%">Wk 10</span><span class="tmo" style="left:46.15%">Wk 12</span><span class="tmo" style="left:53.85%">Wk 14</span><span class="tmo" style="left:61.54%">Wk 16</span><span class="tmo" style="left:69.23%">Wk 18</span><span class="tmo" style="left:76.92%">Wk 20</span><span class="tmo" style="left:84.62%">Wk 22</span><span class="tmo" style="left:92.31%">Wk 24</span></div></div><div class="tbody"><div class="tgrid"><span class="tg" style="left:0.0%"></span><span class="tg" style="left:7.69%"></span><span class="tg" style="left:15.38%"></span><span class="tg" style="left:23.08%"></span><span class="tg" style="left:30.77%"></span><span class="tg" style="left:38.46%"></span><span class="tg" style="left:46.15%"></span><span class="tg" style="left:53.85%"></span><span class="tg" style="left:61.54%"></span><span class="tg" style="left:69.23%"></span><span class="tg" style="left:76.92%"></span><span class="tg" style="left:84.62%"></span><span class="tg" style="left:92.31%"></span></div><div class="tr" data-opt="ALL"><div class="tl-l"><b>FRV go-ahead</b><span>Under-panel scan approved</span></div><div class="tl-t"><span class="tm ms r" style="left:0.58%"><i></i><em>Go-ahead</em></span></div></div><div class="tr" data-opt="ALL"><div class="tl-l"><b>Induction and site data</b><span>Drawings, string layout, walk-down and export data</span></div><div class="tl-t"><span class="tb anal" style="left:0.0%;width:7.69%">Indicative</span></div></div><div class="tr" data-opt="PF"><div class="tl-l"><b>Measure: under-panel scan</b><span>All 126 MWp, thermal and visual</span></div><div class="tl-t"><span class="tb field" style="left:7.69%;width:23.08%">Indicative</span><span class="tm rep r" style="left:38.46%"><i></i><em>Findings within 2 weeks</em></span></div></div><div class="tr" data-opt="PF"><div class="tl-l"><b>Plan and present</b><span>Data-led plan for the SPV's shareholders</span></div><div class="tl-t"><span class="tb anal" style="left:38.46%;width:15.38%">Indicative</span><span class="tm rep r" style="left:53.85%"><i></i><em>Presented to shareholders</em></span></div></div><div class="tr" data-opt="F"><div class="tl-l"><b>Finance, repower and share</b><span>Sized from the plan, financed by Aptics</span></div><div class="tl-t"><span class="tb res" style="left:53.85%;width:46.15%">Timing set in the plan</span></div></div><div class="tr" data-opt="T"><div class="tl-l"><b>Optional pilot block</b><span>25 MW, timing agreed with the site team</span></div><div class="tl-t"><span class="tb anal" style="left:7.69%;width:11.54%">Indicative</span><span class="tm rep r" style="left:26.92%"><i></i><em>Report within 2 weeks</em></span></div></div><div class="tr" data-opt="T"><div class="tl-l"><b>Pilot decision window</b><span>30 days to proceed with the credit</span></div><div class="tl-t"><span class="tb hand" style="left:26.92%;width:16.54%">30 days</span></div></div></div></div></div>
+        <div class="tlwrap"><div class="tl" id="tl"></div></div>
     <div class="tlegend">
-      <span><i style="background:var(--pine)"></i>Field work</span>
+      <span><i style="background:var(--pine)"></i>Aptics work</span>
       <span><i style="background:var(--t3)"></i>Indicative, to be agreed</span>
-      <span><i style="background:var(--forest)"></i>Financed repowering</span>
-      <span><i class="d"></i>Report due</span>
-      <span><i style="background:var(--t1);border:1.5px dashed var(--pine)"></i>Pilot decision window</span>
+      <span><i style="background:#fff;border:1.5px dashed var(--pine)"></i>FRV action</span>
+      <span><i class="d"></i>Milestone or report</span>
+      <span><i style="background:var(--ink);border-radius:2px"></i>Shareholder approval gate</span>
     </div>
     <p class="tlsel noprint" id="tlsel"></p>
-    <p class="tlnote">Weeks from FRV's go-ahead. The two-week reporting and the pilot's 30-day window are set; other durations are indicative and will be agreed with the site team. If FRV starts with the pilot, the plan follows it.</p>
+    <p class="tlnote">Weeks from FRV's go-ahead; numbers match the steps in section 3. The two-week reporting and the pilot's 30-day window are set; other durations are indicative and will be agreed with the site team. Nothing is financed or installed until the SPV's shareholders approve the plan.</p>
       </div>
 </section>
 
@@ -585,12 +595,37 @@ footer img{width:160px;height:auto;flex:none}
   var nav=$("#nav");
   addEventListener("scroll",function(){nav.classList.toggle("on",scrollY>innerHeight*.5);},{passive:true});
   var NAMES={"P":"a full under-panel scan of Lilyvale and a 12-month energy baseline from its grid connection data, leading to a data-led repowering plan for FRV to present to the SPV's shareholders, with the cost shared","F":"the financed repowering: a discussion of partnership terms","T":"a pilot on a 25 MW block first, chosen with the site team, $62,500 AUD excl. GST, credited in full against the repowering plan if FRV proceeds within 30 days of the report"};
+
+  var TLW=32;
+  function pct(w){return (w/TLW*100).toFixed(2)+"%";}
+  function bar(c,a,b,t){return '<span class="tb '+c+'" style="left:'+pct(a)+';width:'+pct(b-a)+'">'+t+'</span>';}
+  function mk(c,w,t){return '<span class="tm '+c+'" style="left:'+pct(w)+'"><i></i><em>'+t+'</em></span>';}
+  function renderTL(o){
+    var R=[
+      {n:"1",t:"Approve and share data",s:"Drawings, layout, walk-down and export data",opt:"ALL",h:bar("frv",0,2.5,"")+mk("rep",2.5,"Export data due")},
+      {n:"",t:"Optional pilot block",s:"25 MW, chosen with the site team",opt:"T",h:bar("field",2.5,5.5,"Field")+mk("rep",7.5,"Report")},
+      {n:"",t:"Pilot decision",s:"30 days to proceed with the credit",opt:"T",h:bar("frv",7.5,11.8,"30 days")},
+      {n:"2",t:"Measure",s:"Under-panel scan of all 126 MWp",opt:"PFT",h:bar("field",2.5+o,8.5+o,"Field work")+mk("rep",10.5+o,"Findings")},
+      {n:"3",t:"Plan",s:"Block-by-block repowering plan",opt:"PFT",h:bar("anal",10.5+o,14+o,"Indicative")},
+      {n:"4",t:"Present",s:"To the SPV's shareholders",opt:"PFT",h:bar("frv",12.5+o,14+o,"")+mk("gate",14+o,"Shareholder approval")},
+      {n:"5",t:"Finance and repower",s:"Sourced, financed and installed by Aptics",opt:"F",h:bar("res fade",14+o,TLW,"Timing set in the plan")},
+      {n:"6",t:"Operate and share",s:"Resident fleet; gain shared",opt:"F",h:bar("op",18+o,TLW,"Ongoing")}
+    ];
+    var head='<div class="tr thead"><div class="tl-l"></div><div class="tl-t">',grid='<div class="tgrid">';
+    for(var w=0;w<TLW;w+=4){head+='<span class="tmo" style="left:'+pct(w)+'">Wk '+w+'</span>';grid+='<span class="tg" style="left:'+pct(w)+'"></span>';}
+    var h=head+'</div></div><div class="tbody">'+grid+'<span class="tline gate" style="left:'+pct(14+o)+'"></span></div>';
+    R.forEach(function(r){
+      h+='<div class="tr" data-opt="'+r.opt+'"><div class="tl-l"><b><i class="tn'+(r.n?'':' o')+'">'+(r.n||"P")+'</i>'+r.t+'</b><span>'+r.s+'</span></div><div class="tl-t">'+r.h+'</div></div>';
+    });
+    $("#tl").innerHTML=h+'</div>';
+  }
   function pick(k){
-    var TL={"P":"the under-panel scan and repowering plan","F":"the plan, then the financed repowering","T":"the optional pilot and its decision window"};
+    var TL={"P":"approve, measure, plan and present","F":"the plan, then the financed repowering and shared gain","T":"the pilot first, then the plan, shifted to follow it"};
+    renderTL(k==="T"?9.5:0);
     document.querySelectorAll("#tl .tr[data-opt]").forEach(function(r){
       var o=r.getAttribute("data-opt"); if(o==="ALL"||o.indexOf(k)>=0)r.removeAttribute("data-dim");else r.setAttribute("data-dim","");});
     $("#tl").classList.add("sel");
-    $("#tlsel").textContent="Showing "+({"P":"option 1","F":"option 2","T":"the optional pilot"})[k]+": "+TL[k]+". Faded rows are not part of this option.";
+    $("#tlsel").textContent="Showing "+({"P":"option 1","F":"option 2","T":"the optional pilot"})[k]+": "+TL[k]+". Faded rows are not part of this option. "+({"P":"With a go-ahead in January 2027, the plan would go to the shareholders around April 2027.","F":"With a go-ahead in January 2027, the plan would go to the shareholders around April 2027, and the repowering follows their approval.","T":"The scan and plan follow the pilot's 30-day window, so with a go-ahead in January 2027 the plan would go to the shareholders around mid-2027."})[k];
     $("#sel").textContent=NAMES[k].charAt(0).toUpperCase()+NAMES[k].slice(1);
     var subj="Lilyvale Solar Farm repowering: "+({"P":"repowering plan","F":"financed repowering","T":"pilot block"})[k];
     var body="Hi Phillip,\n\nFRV would like to proceed with "+NAMES[k]+", as set out in the Aptics proposal of 8 December 2026.\n\nSite contact for dates: \nContact for grid connection export data: \n\nKind regards,\n";
