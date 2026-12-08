@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aptics · Proposal · Lilyvale Solar Farm</title>
+<meta name="description" content="Aptics proposal: a data-led, Aptics-financed repowering of Lilyvale Solar Farm. Commercial in Confidence.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/NotoSans-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/NotoSans-500.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/NotoSans-700.woff2) format("woff2")}
+:root{
+  --paper:#F5F7F2;--sensor:#3E8DB8;--forest:#4A6B42;--pine:#2F4A2B;--ink:#273026;
+  --t1:#E8EDE3;--t2:#CFD8CA;--t3:#B9C6B4;
+  --f:"Noto Sans",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--f);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--sensor);font-weight:500}
+b,strong{font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+section{padding:72px 0;border-top:1px solid var(--t2)}
+/* type scale (brand guide 04) */
+.lbl,.eyebrow,h2 .no,th,.k{font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:56px;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+h2{font-size:36px;line-height:1.15;letter-spacing:-.005em;font-weight:700;color:var(--pine);margin-bottom:20px}
+h2 .no{display:block;color:var(--forest);margin-bottom:8px}
+h3{font-size:20px;line-height:1.25;font-weight:700;color:var(--pine);margin-bottom:12px}
+p{max-width:720px}
+p+p{margin-top:16px}
+.sec{font-size:14px;line-height:1.5;color:var(--forest)}
+.eyebrow{color:var(--forest);margin-bottom:8px}
+.btn{display:inline-block;background:var(--pine);color:var(--paper);font:700 14px/1 var(--f);text-transform:uppercase;letter-spacing:.06em;padding:16px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn.dk{background:var(--forest)}
+.btn:hover{filter:brightness(1.1)}
+ul.dots{list-style:none;max-width:760px}
+ul.dots li{position:relative;padding-left:20px;margin-top:10px}
+ul.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--forest)}
+sup a{text-decoration:none;font-weight:700;padding:0 1px}
+
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--pine);transform:translateY(-100%);transition:transform .3s}
+#nav.on{transform:none}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:20px}
+#nav img{height:26px;width:auto}
+#nav nav{display:flex;gap:20px;align-items:center}
+#nav a{color:var(--paper);text-decoration:none;font-size:14px;font-weight:500;opacity:.85}
+#nav a:hover{opacity:1}
+#nav .btn{padding:10px 18px;font-size:12px;opacity:1;color:var(--paper)}
+
+/* hero */
+.hero{background:var(--pine);color:var(--paper);padding-top:48px}
+.hero .logo{width:260px;height:auto;margin-bottom:48px}
+.hero .lbl{color:var(--t3);margin-bottom:16px}
+.hero h1{color:var(--paper)}
+.hero .sub{margin-top:18px;font-size:20px;line-height:1.4;color:var(--t3);max-width:680px}
+.hero .sub b{color:var(--paper)}
+.hero .acts{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .acts .valid{font-size:14px;color:var(--t3)}
+.hero .ghost{background:transparent;border:1px solid var(--t3)}
+.herofig{margin-top:44px;position:relative}
+.herofig img{width:100%;height:340px;object-fit:cover;object-position:center 55%}
+.herofig figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 0 12px;background:linear-gradient(transparent,rgba(39,48,38,.8));font-size:12px;color:var(--paper)}
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(245,247,242,.14)}
+.band div{padding:30px 16px;text-align:center;border-right:1px solid rgba(245,247,242,.14)}
+.band div:last-child{border-right:0}
+.band .v{font-size:36px;font-weight:700;line-height:1.15;color:var(--paper);font-variant-numeric:tabular-nums}
+.band .k{color:var(--t3);margin-top:6px}
+
+/* details */
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.meta div{padding:14px 0;border-top:1px solid var(--t2)}
+.meta .k{color:var(--forest);margin-bottom:2px}
+section.first{border-top:0;padding-top:48px;padding-bottom:48px}
+
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.facts{display:grid;gap:10px}
+.facts div{background:var(--t1);border:1px solid var(--t2);border-radius:12px;padding:14px 18px}
+.facts .k{color:var(--forest)}
+
+/* timeline */
+section.tlsec{background:#fff}
+.tlwrap{overflow-x:auto;margin-top:24px;border:1px solid var(--t2);border-radius:14px;background:var(--paper)}
+.tl{min-width:960px;padding:18px 22px 20px}
+.tr{display:grid;grid-template-columns:250px 1fr;align-items:center;min-height:44px;border-top:1px solid var(--t2);transition:opacity .25s}
+.tr.thead{border-top:0;min-height:30px}
+.tl-l{padding:4px 14px 4px 0;font-size:14px;line-height:1.25}
+.tl-l b{display:block;color:var(--ink)}
+.tl-l span{font-size:12px;color:var(--forest)}
+.tl-t{position:relative;height:44px}
+.thead .tl-t{height:44px}
+.tyr{position:absolute;top:2px;font-size:12px;font-weight:700;color:var(--pine);padding-left:5px}
+.tmo{position:absolute;top:22px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--forest);padding-left:5px;white-space:nowrap}
+.tmo.yr{color:var(--pine)}
+.tbody{position:relative}
+.tgrid{position:absolute;left:250px;right:0;top:0;bottom:0;pointer-events:none}
+.tg{position:absolute;top:0;bottom:0;border-left:1px solid var(--t2)}
+.tline{position:absolute;top:0;bottom:0;border-left:2px dashed var(--forest)}
+.tline em{position:absolute;bottom:-22px;left:-4px;font:700 11px/1 var(--f);text-transform:uppercase;letter-spacing:.08em;color:var(--forest);white-space:nowrap;font-style:normal}
+.tb{position:absolute;top:10px;height:24px;border-radius:6px;font-size:12px;font-weight:700;line-height:24px;padding:0 8px;white-space:nowrap;overflow:visible;color:var(--paper)}
+.tb.field{background:var(--pine)}
+.tb.res{background:var(--forest)}
+.tb.anal{background:var(--t3);color:var(--ink)}
+.tb.hand{background:var(--t1);border:1.5px dashed var(--pine);color:var(--pine);line-height:21px}
+.tm{position:absolute;top:0;height:44px;z-index:2}
+.tm i{position:absolute;top:15px;left:-7px;width:14px;height:14px;transform:rotate(45deg);background:var(--paper);border:2.5px solid var(--pine)}
+.tm.ms i{background:var(--pine)}
+.tm em{position:absolute;top:13px;left:12px;font:700 12px/18px var(--f);font-style:normal;color:var(--ink);white-space:nowrap}
+.tm.l em{left:auto;right:12px}
+.tlegend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:12px;color:var(--forest)}
+.tlegend span{display:inline-flex;align-items:center;gap:6px}
+.tlegend i{display:inline-block;width:18px;height:10px;border-radius:3px}
+.tlegend .d{width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--pine);border-radius:0;background:var(--paper)}
+.tl.sel .tr[data-dim]{opacity:.25}
+.tlnote{margin-top:22px;font-size:14px;color:var(--forest);max-width:900px}
+.tlsel{margin-top:8px;font-size:14px;font-weight:700;color:var(--pine)}
+
+/* site */
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;max-width:960px}
+.spec div{padding:12px 0;border-top:1px solid var(--t2)}
+.spec .k{color:var(--forest)}
+.src{margin-top:14px;font-size:14px;color:var(--forest);max-width:900px}
+
+/* missions */
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.mc{background:var(--t1);border:1px solid var(--t2);border-radius:14px;padding:20px 22px}
+.mc .tag{display:inline-block;background:var(--pine);color:var(--paper);font:700 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:12px}
+.mc h3{margin-bottom:8px}
+.mc p{font-size:14px;line-height:1.5}
+.mc p+p{margin-top:6px}
+.mc .k{color:var(--forest);margin-right:6px}
+.mc.res{border:2px solid var(--forest)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.figs figure{background:var(--t1);border:1px solid var(--t2);border-radius:14px;overflow:hidden}
+.figs img{width:100%;height:150px;object-fit:cover}
+.figs figcaption{padding:10px 14px 12px;font-size:14px;line-height:1.4}
+.figs .k{color:var(--forest);display:block}
+
+/* deliverables */
+.video{margin-top:24px;max-width:760px}
+.video .frame{position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;background:var(--pine)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .poster{display:none}
+.video .cap{margin-top:8px;font-size:14px;color:var(--forest)}
+
+/* options */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.card{height:100%;background:#fff;border:1.5px solid var(--t2);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,box-shadow .2s}
+.opt:hover .card{border-color:var(--forest)}
+.opt input:focus-visible+.card{outline:3px solid var(--sensor);outline-offset:2px}
+.opt input:checked+.card{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
+.card .k{color:var(--forest)}
+.card .p{font-size:28px;font-weight:700;line-height:1.2;color:var(--pine)}
+.card .g{font-size:12px;color:var(--forest)}
+.card .s{margin-top:8px;font-size:14px;line-height:1.45;font-weight:500}
+.card .left{margin-top:auto;padding-top:12px;font-size:14px;line-height:1.4;border-top:1px solid var(--t2)}
+.card .left b{color:var(--pine)}
+.badge{align-self:flex-start;background:var(--forest);color:var(--paper);font:700 11px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-bottom:6px}
+.badge.ph{visibility:hidden}
+.opt.resi .card{background:var(--t1)}
+.why{margin-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.why div{background:var(--pine);color:var(--paper);border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.5}
+.why b{display:block;font-size:16px;margin-bottom:4px}
+.tblwrap{overflow-x:auto;margin-top:28px}
+table.cmp{width:100%;min-width:820px;border-collapse:collapse;font-size:14px;line-height:1.45}
+.cmp th,.cmp td{padding:10px 12px;border-top:1px solid var(--t2);vertical-align:top;text-align:left}
+.cmp thead th{color:var(--pine);border-top:0;padding-bottom:8px}
+.cmp thead th small{display:block;font-size:11px;color:var(--forest);letter-spacing:.08em}
+.cmp tbody th{color:var(--forest);width:150px}
+.cmp td.res{background:rgba(232,237,227,.6)}
+.cmp td.on,.cmp th.on{background:var(--t1);box-shadow:inset 2px 0 0 var(--pine),inset -2px 0 0 var(--pine)}
+.cmp thead th.on{box-shadow:inset 2px 0 0 var(--pine),inset -2px 0 0 var(--pine),inset 0 2px 0 var(--pine);border-radius:8px 8px 0 0}
+.cmp tr.last .on{box-shadow:inset 2px 0 0 var(--pine),inset -2px 0 0 var(--pine),inset 0 -2px 0 var(--pine)}
+.cmp tr.hl td,.cmp tr.hl th{font-weight:700;color:var(--pine)}
+.fine{margin-top:12px;font-size:14px;color:var(--forest);max-width:900px}
+
+/* terms */
+.terms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.tc{background:var(--t1);border:1px solid var(--t2);border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.5}
+.tc .k{color:var(--forest);display:block;margin-bottom:4px}
+.tc.wide{grid-column:1/-1;border:2px solid var(--pine);background:#fff}
+
+/* why aptics */
+.aboutfig{margin-top:24px;border-radius:14px;overflow:hidden}
+.aboutfig img{width:100%;height:300px;object-fit:cover;object-position:center 60%}
+.aboutfig figcaption{font-size:14px;color:var(--forest);padding-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;border-top:1px solid var(--t2);padding-top:20px}
+.stats .v{font-size:44px;font-weight:700;line-height:1.1;color:var(--pine);letter-spacing:-.01em}
+.stats .k{color:var(--forest);margin-bottom:6px}
+.stats p{font-size:14px}
+.team{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin-top:16px}
+.team img{width:100%;aspect-ratio:1;border-radius:50%;max-width:140px}
+.team b{display:block;margin-top:10px;font-size:14px;line-height:1.3}
+.team span{display:block;font-size:12px;color:var(--forest);line-height:1.4}
+
+/* accept + footer */
+section.accept{background:var(--pine);color:var(--paper);border-top:0}
+.accept h2{color:var(--paper)}
+.accept p{color:var(--t3)}
+.accept .sel{margin-top:20px;border:1px solid rgba(245,247,242,.25);border-radius:12px;padding:14px 18px;max-width:720px}
+.accept .sel .k{color:var(--t3)}
+.accept .sel div+div{margin-top:4px;color:var(--paper);font-weight:500}
+.accept .btn{margin-top:22px}
+.accept .contact{margin-top:26px;font-size:14px;color:var(--t3)}
+.accept .contact b{color:var(--paper)}
+.accept .contact a{color:var(--paper)}
+footer{background:var(--pine);border-top:1px solid rgba(245,247,242,.14);padding:28px 0 48px;color:var(--t3);font-size:12px;line-height:1.6}
+footer .wrap{display:flex;gap:28px;align-items:flex-start}
+footer img{width:160px;height:auto;flex:none}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--pine);padding:20px}
+.gatecard{width:min(420px,100%);color:var(--paper)}
+.gatecard img{width:220px;height:auto;margin-bottom:34px}
+.gatecard .lbl{color:var(--t3);margin-bottom:12px}
+.gatecard h3{font-size:28px;line-height:1.2;color:var(--paper)}
+.gatecard p{margin-top:10px;font-size:14px;color:var(--t3)}
+.gatecard label{display:block;margin:20px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.gatecard input{width:100%;padding:13px 15px;border-radius:10px;border:1px solid rgba(245,247,242,.25);background:rgba(245,247,242,.07);color:var(--paper);font:inherit;font-size:16px;outline:none}
+.gatecard input:focus{border-color:var(--paper)}
+.gatecard .btn{width:100%;margin-top:22px;background:var(--forest)}
+.gatemsg{margin-top:12px;font-size:14px;min-height:20px;color:var(--paper)}
+.hidden{display:none!important}
+
+/* steps + chips */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.steps div{background:var(--t1);border:1px solid var(--t2);border-top:4px solid var(--pine);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.45}
+.steps b{display:block;color:var(--pine);font-size:16px;margin-bottom:4px}
+.tbc{display:inline-block;background:#FFE58A;color:#3A3000;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.6;vertical-align:middle}
+.card .p{overflow-wrap:anywhere}
+.steps.three{grid-template-columns:repeat(3,1fr)}
+@media screen and (max-width:900px){.steps,.steps.three{grid-template-columns:1fr}}
+@media print{.steps div{break-inside:avoid}.steps{grid-template-columns:repeat(5,1fr)}.steps.three{grid-template-columns:repeat(3,1fr)}}
+@media screen and (max-width:900px){
+  .badge.ph{display:none}
+  .wrap{padding:0 20px} section{padding:56px 0}
+  h1{font-size:40px} h2{font-size:28px}
+  .band{grid-template-columns:repeat(2,1fr)} .band div:nth-child(2){border-right:0}
+  .meta,.sumgrid,.spec,.missions,.figs,.why,.terms,.stats{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr 1fr} .team{grid-template-columns:repeat(2,1fr)}
+  #nav nav a:not(.btn){display:none}
+  footer .wrap{flex-direction:column}
+}
+@media screen and (max-width:520px){.opts{grid-template-columns:1fr}.band .v{font-size:28px}.band div{padding:22px 8px;min-width:0}}
+
+@page{size:A4;margin:12mm 12mm 14mm}
+@page wide{size:A4 landscape;margin:10mm 12mm}
+@media print{
+  html,body{background:var(--paper)}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #nav,#gate,.noprint,.video .frame iframe{display:none!important}
+  #page{display:block!important}
+  .wrap{max-width:none;padding:0}
+  section{padding:22px 0;break-inside:auto}
+  .hero{padding-top:20px}
+  .hero .wrap,.accept .wrap,footer .wrap,.band{padding-left:6mm;padding-right:6mm}
+  .herofig img{height:250px}
+  section.tlsec{page:wide;break-before:page;background:var(--paper);border-top:0;padding-top:0}
+  .tlwrap{overflow:visible}.tl{min-width:0}
+  .mc,.tc,.figs figure,.card,.why div,.facts div,.stats>div,.team>div,tr{break-inside:avoid}
+  h2{break-after:avoid}
+  .video .frame{padding-bottom:0;height:auto;background:none}
+  .video .poster{display:block;border-radius:14px;overflow:hidden;max-width:460px}
+  .tblwrap{overflow:visible} table.cmp{min-width:0;font-size:9.5pt}
+  .cmp th,.cmp td{padding:6px 8px}
+  table.cmp,.opts,.why,section.first .meta,.sumgrid,section.accept,footer,.aboutfig,.stats{break-inside:avoid}
+  footer{padding:14px 0 16px;break-before:avoid}
+  .video{margin-top:12px}.video .poster{max-width:280px!important}
+  .team img{max-width:90px!important}
+  section.accept{padding:22px 0}
+  section.tlsec h2{margin-bottom:6px;font-size:28px}
+  section.tlsec .tlwrap{margin-top:10px}
+  .tl{padding:10px 16px 12px}
+  .tr{min-height:38px}.tl-t{height:38px}.tm{height:38px}.tb{top:8px;height:22px}.tm i{top:12px}.tm em{top:10px}
+  .tlnote{margin-top:10px;font-size:9.5pt}
+  .tlegend{margin-top:8px}
+  .herofig img{height:220px}
+  .band .v{font-size:22px;white-space:nowrap}.band div{padding:18px 10px}
+  .hero .logo{margin-bottom:28px}
+  .meta div{padding:8px 0}
+  section.first{padding:16px 0}
+  .figs img{height:120px}
+  .aboutfig img{height:220px}
+  .team img{max-width:110px}
+  .opt input{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- GATE: client-side only. It discourages casual access; it is not security. -->
+<div id="gate">
+  <div class="gatecard">
+    <img src="aptics-full-lockup-color.png" alt="Aptics, Adaptive Cognition">
+    <div class="lbl">Lilyvale Solar Farm · Commercial in Confidence</div>
+    <h3>Repowering Lilyvale Solar Farm</h3>
+    <p>Enter your work email and your access code fills in automatically.</p>
+    <label for="g-email">Work email</label>
+    <input id="g-email" type="email" autocomplete="email" placeholder="name@company.com">
+    <label for="g-key">Access key</label>
+    <input id="g-key" type="text" placeholder="LILYVALE-••••" autocapitalize="characters" autocomplete="off">
+    <button id="g-go" class="btn" type="button">Open the proposal</button>
+    <div class="gatemsg" id="g-msg"></div>
+  </div>
+</div>
+
+<div id="page" class="hidden">
+<div id="nav"><div class="wrap">
+  <img src="aptics-full-lockup-color.png" alt="Aptics">
+  <nav>
+    <a href="#repowering">Repowering</a><a href="#how">How it works</a><a href="#investment">Commercials</a><a href="#terms">Terms</a>
+    <a class="btn" href="#accept">Next steps</a>
+  </nav>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="aptics-full-lockup-color.png" alt="Aptics, Adaptive Cognition">
+    <div class="lbl">Proposal · 8 December 2026 · Commercial in Confidence</div>
+    <h1>Repowering<br>Lilyvale Solar Farm</h1>
+    <p class="sub"><b>A data-led repowering</b> of Lilyvale, Queensland, financed largely by Aptics, with the generation gain shared with FRV.</p>
+    <div class="acts">
+      <a class="btn dk noprint" href="#repowering">The repowering offer</a>
+      <a class="btn ghost noprint" href="#how">How it works</a>
+      <span class="valid">Valid until 30 December 2026</span>
+    </div>
+  </div>
+  <figure class="herofig">
+    <img src="lilyvale-aerial.jpg" alt="Aerial view of Lilyvale Solar Farm">
+    <figcaption><div class="wrap">Aerial view of Lilyvale Solar Farm.</div></figcaption>
+  </figure>
+  <div class="band">
+    <div><div class="v">126 MWp</div><div class="k">DC capacity</div></div>
+    <div><div class="v">100 MW</div><div class="k">AC capacity</div></div>
+    <div><div class="v">379,260</div><div class="k">Frameless modules</div></div>
+    <div><div class="v">14,000</div><div class="k">Anomalies in FRV's walk-down</div></div>
+  </div>
+</header>
+
+<section class="first">
+  <div class="wrap">
+    <div class="meta">
+      <div><div class="k">Prepared for</div>FRV Australia</div>
+      <div><div class="k">Attention</div>Poojan Ghodadra, Head of O&amp;M, FRV<br>Dave Walker, O&amp;M Manager, FRV</div>
+      <div><div class="k">Site</div>Lilyvale Solar Farm, Queensland</div>
+      <div><div class="k">Prepared by</div>Phillip Wagstaff, Head of Commercial, and Jonathan Green, Founder &amp; Director, Aptics</div>
+      <div><div class="k">Contact</div>+61 478 877 779 · <a href="mailto:phillip@aptics.energy">phillip@aptics.energy</a></div>
+      <div><div class="k">Valid until</div>30 December 2026</div>
+    </div>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="wrap sumgrid">
+    <div>
+      <h2><span class="no">01</span>Summary</h2>
+      <p>The recent visual inspection of every module at Lilyvale, carried out by your contractor, logged about 14,000 anomalies, including around 11,000 cracked panels, and you are already weighing whether to harvest modules from a few inverter blocks or repower selected blocks with new ones.</p>
+      <p>Aptics proposes to repower Lilyvale with you. We source, finance and install the new modules, inverters and cabling, automate repeat O&amp;M, and take an agreed share of the extra generation. Aptics carries most of the cost, so the SPV's shareholders are asked for little new capital.</p>
+      <p>The one requisite step is a rover baseline of the site to measure the gain against, starting with a 5 MW pilot block.</p>
+    </div>
+    <div class="facts">
+      <div><span class="k">The proposal</span><br>New hardware and automated O&amp;M, financed largely by Aptics</div>
+      <div><span class="k">The return</span><br>A shared generation gain, measured against the baseline</div>
+      <div><span class="k">First step</span><br>A rover baseline, starting with a 5 MW pilot block</div>
+      <div><span class="k">The ask</span><br>Review with your team and CEO, and set pilot dates</div>
+    </div>
+  </div>
+</section>
+
+<section id="repowering">
+  <div class="wrap">
+    <h2><span class="no">02</span>The repowering offer</h2>
+    <p>Lilyvale has been generating since 2019 and FRV intends to hold it for the long term. The cracked modules are the visible part of the problem. Aptics' view is that there is further yield to recover between the module and the point of connection, and the aim is to find it, size it and fix it in one programme.</p>
+    <div class="missions">
+      <div class="mc"><span class="tag">Hardware</span><h3>Modules, inverters and cabling</h3>
+        <p>Replacement hardware chosen block by block from the data. Aptics sources and finances it, drawing on its manufacturing partners in China, and installs it.</p></div>
+      <div class="mc"><span class="tag">Operations</span><h3>Automated O&amp;M</h3>
+        <p>A resident rover fleet takes on repeat work: inspection, combiner box and inverter checks, vegetation payloads and quick checks on SCADA alerts, so the site team can focus on repairs.</p></div>
+      <div class="mc"><span class="tag">Commercials</span><h3>Shared generation gain</h3>
+        <p>Aptics carries the bulk of the capital cost. In return it takes an agreed share of the generation gain, measured against the baseline.</p></div>
+      <div class="mc res"><span class="tag">Governance</span><h3>Built for an SPV</h3>
+        <p>Because Lilyvale sits in an SPV, approval runs through a defined group of shareholders. A capital-light structure asks them for little new money.</p></div>
+    </div>
+    <p class="fine">The repowering is an offer to explore, not a priced commitment. Its size, the hardware and the gain share are set from the baseline and agreed with FRV. Aptics' working estimate is that 6% to 20% more yield may be recoverable on assets of this age<sup><a href="#fn1">1</a></sup>; the baseline is how we test that for Lilyvale.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2><span class="no">03</span>How the repowering works</h2>
+    <p>Five stages, each deciding whether the next goes ahead. Only the first needs a commitment from FRV today.</p>
+    <div class="steps">
+      <div><b>1. Baseline</b><span>Rover thermal and visual baseline of the site, merged with FRV's walk-down data. The requisite step.</span></div>
+      <div><b>2. Business case</b><span>Block by block: harvest, replace or repower, the yield each could recover, and what it costs.</span></div>
+      <div><b>3. Agreement</b><span>Partnership terms and gain share, approved by FRV and the SPV's shareholders.</span></div>
+      <div><b>4. Repower</b><span>Aptics sources, finances and installs the hardware, block by block, around generation.</span></div>
+      <div><b>5. Operate and share</b><span>A resident rover fleet runs repeat O&amp;M; the generation gain is measured against the baseline and shared.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <h2><span class="no">04</span>The requisite step: a site baseline</h2>
+    <p>A repowering has to be measured against a known starting point, and that starting point has to be agreed by both parties because the gain share depends on it. Aptics builds it with its ground rover, which drives under the tracker rows and records thermal and visual data in one pass, and then brings FRV's walk-down data into the same view, so the inspection FRV has already paid for is used rather than repeated.</p>
+    <p>On our visit on 26 November the site team described faults that row walks and aerial drones struggle to find. The baseline records them, because each one bears on what the repowering should replace:</p>
+    <ul class="dots">
+      <li><b>Under-module cracks</b> on the frameless glass-glass modules, seen from below.</li>
+      <li><b>Hot spots behind the modules</b>, including where modules flex against tracker rails.</li>
+      <li><b>DC connections</b>: piercing connectors, terminations, wire taps and connectors, each logged to its string.</li>
+      <li><b>Combiner boxes</b> scanned from outside, so fewer are opened live.</li>
+    </ul>
+    <div class="figs">
+      <figure><img src="thermal-terminations.jpg" alt="Thermal image of terminations with detection boxes" loading="lazy"><figcaption><span class="k">Thermal</span>Terminations running hot</figcaption></figure>
+      <figure><img src="thermal-junction.jpg" alt="Thermal image of a junction box" loading="lazy"><figcaption><span class="k">Thermal</span>Junction box, logged to its string</figcaption></figure>
+      <figure><img src="mc4-underpanel.jpg" alt="Under-panel view with a connector highlighted" loading="lazy"><figcaption><span class="k">Visual</span>Connector seen from below</figcaption></figure>
+    </div>
+    <p class="fine">Example images from other sites, shown in Aptics colours. They say nothing about the condition of Lilyvale.</p>
+  </div>
+</section>
+
+<section id="deliverables">
+  <div class="wrap">
+    <h2><span class="no">05</span>Deliverables</h2>
+    <h3>For the repowering</h3>
+    <ul class="dots">
+      <li><b>Repowering business case</b>: block-by-block options, the yield each could recover, the hardware and its cost.</li>
+      <li><b>Partnership terms</b> for FRV and the SPV's shareholders: financing, gain share and how the gain is measured.</li>
+      <li><b>Hardware and installation programme</b>, planned around generation.</li>
+    </ul>
+    <h3 style="margin-top:28px">From the baseline</h3>
+    <ul class="dots">
+      <li><b>Findings report</b> for each block inspected: each anomaly with tracker, string, location and image, ranked by thermal severity. Reports within two weeks of the field work.</li>
+      <li><b>Site map and digital twin</b> in the Aptics Console, for the users FRV nominates, with FRV's walk-down data shown alongside.</li>
+    </ul>
+    <div class="video">
+      <div class="frame">
+        <iframe src="https://www.loom.com/embed/4a507e1e23ad40ddba2cea0fb5671a9b" title="Aptics Console walkthrough" loading="lazy" allowfullscreen></iframe>
+        <a class="poster" href="https://www.loom.com/share/4a507e1e23ad40ddba2cea0fb5671a9b"><img src="loom-poster.png" alt="Aptics Console walkthrough video"></a>
+      </div>
+      <p class="cap">Aptics Console walkthrough. <a href="https://www.loom.com/share/4a507e1e23ad40ddba2cea0fb5671a9b" target="_blank" rel="noopener">Open on Loom</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="investment">
+  <div class="wrap">
+    <h2><span class="no">06</span>Commercials</h2>
+    <p>The repowering is financed largely by Aptics and repaid from a share of the generation gain. The cost split is agreed in the partnership terms. FRV's first commitment is the baseline, which can be built in stages; the pilot is credited in full if FRV goes on to the full-site baseline. Select the step FRV would like to take and send the prepared email.</p>
+    <form class="opts" id="opts" onsubmit="return false">
+      <label class="opt"><input type="radio" name="opt" value="A"><div class="card"><span class="badge">Requisite step</span><span class="k">Baseline A · Pilot block</span><span class="p">$12,500</span><span class="g">AUD excl. GST · 5 MW at $2,500 per MW</span><span class="s">Thermal, visual and mapping on the 5 MW block next to the site office. About a week on site.</span><span class="left"><b>Credited in full</b> against the full-site baseline if FRV proceeds within 30 days of the report</span></div></label><label class="opt"><input type="radio" name="opt" value="B"><div class="card"><span class="badge ph">&nbsp;</span><span class="k">Baseline B · More blocks</span><span class="p">$2,500</span><span class="g">AUD excl. GST per MW, 5 MW minimum</span><span class="s">The pilot scope on further blocks FRV chooses, at the same rate.</span><span class="left"><b>Credited in full</b> on the same basis as A</span></div></label><label class="opt resi"><input type="radio" name="opt" value="C"><div class="card"><span class="badge ph">&nbsp;</span><span class="k">Baseline C · Full site</span><span class="p">Shared</span><span class="g">Subsidised by Aptics · <span class="tbc">price to be confirmed</span></span><span class="s">All 126 MWp: baseline, site map, digital twin and the repowering business case.</span><span class="left"><b>Cost shared</b> as the base case for the partnership</span></div></label><label class="opt resi"><input type="radio" name="opt" value="D" checked><div class="card"><span class="badge">The proposal</span><span class="k">D · Repowering partnership</span><span class="p">Aptics-financed</span><span class="g">Terms agreed with FRV</span><span class="s">Hardware and O&amp;M automation financed largely by Aptics, with the generation gain shared.</span><span class="left"><b>Sized</b> from the baseline</span></div></label>
+    </form>
+    <p class="fine">All prices in AUD, excluding GST. Baselines A and B are fixed rates. Baseline C is subsidised by Aptics because it is the base case for the repowering; its price is agreed with FRV before work starts. The repowering partnership is not priced here and binds no one until a separate agreement is signed. Mobilisation <span class="tbc">to be confirmed</span>.</p>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="wrap">
+    <h2><span class="no">07</span>Programme</h2>
+    <p>No dates are fixed yet. Phillip will agree baseline timing with Dave and the NovaSource site team; the repowering timeline follows from the business case.</p>
+    <div class="steps">
+      <div><b>Now</b><span>FRV takes the repowering offer to the wider team and the CEO.</span></div>
+      <div><b>Before deployment</b><span>NovaSource induction and prequalification. FRV shares drawings, string layout and walk-down data.</span></div>
+      <div><b>Baseline</b><span>Pilot block (one rover, one engineer, about a week), findings within two weeks, then the full site.</span></div>
+      <div><b>Business case</b><span>Repowering options and partnership terms for FRV and the SPV's shareholders.</span></div>
+      <div><b>Repowering</b><span>Hardware sourced, financed and installed by Aptics; resident fleet and shared generation gain.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <h2><span class="no">08</span>Key terms and assumptions</h2>
+    <p class="sec">The contract will reflect these terms and binds only once signed by both parties. Contracting entity: Aptics Aus Pty Ltd, ABN 38 701 578 207.</p>
+    <div class="terms">
+      <div class="tc"><span class="k">On site</span>Aptics works under the site rules and induction of FRV and NovaSource, the O&amp;M contractor, and coordinates through the NovaSource site manager.</div>
+      <div class="tc"><span class="k">What the inspection is</span>A thermal and visual record of what the rover's cameras saw from the ground on the day. Not a certified engineering assessment.</div>
+      <div class="tc"><span class="k">What the site provides</span>Access and induction, a power outlet near the docking point, secure storage, the exclusion register, as-built drawings and the string layout.</div>
+      <div class="tc"><span class="k">Equipment, IP and data</span>Rovers, sensors and software stay Aptics' property. FRV may use the reports and imagery for any site purpose. FRV's data is used only for this work.</div>
+      <div class="tc wide"><span class="k">The repowering partnership</span>Not binding. Any partnership depends on the baseline, a separate agreement<sup><a href="#fn2">2</a></sup>, and approval by FRV and the SPV's shareholders. The baseline stands on its own: FRV keeps the findings whether or not a partnership follows.</div>
+    </div>
+    <p class="fine" id="fn2"><sup>2</sup> Partnership terms, and the site data shared for them, would be covered by a mutual NDA between FRV and Aptics before detailed discussion.</p>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2><span class="no">09</span>Next steps</h2>
+    <p>Three steps get the repowering under way. None commits FRV to the partnership itself.</p>
+    <div class="steps three">
+      <div><b>1. Review with your team</b><span>Share this proposal with your wider team and CEO. If there is interest, we will set up a working session with your operations team.</span></div>
+      <div><b>2. Share your site data</b><span>Drawings, string layout and walk-down data, so the baseline builds on the inspection you already have.</span></div>
+      <div><b>3. Schedule the pilot</b><span>We agree dates for the 5 MW pilot block with Dave and the NovaSource site team, and complete induction.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span class="no">10</span>Why Aptics</h2>
+    <p>Aptics' wider business manufactures balance-of-system equipment, from the combiner box to the inverter, and works with module makers in China, which is how it can source and finance repowering hardware. It also builds autonomous ground rovers for utility-scale solar, which measure the site before a repowering and take on repeat O&amp;M after it.</p>
+    <figure class="aboutfig"><img src="robot-on-site.jpg" alt="Aptics ground rover on a solar site" loading="lazy"><figcaption>The Aptics ground rover on a solar site.</figcaption></figure>
+    <div class="stats">
+      <div><div class="k">Experience</div><div class="v">750MW+</div><p>of solar operations across the team<sup><a href="#fn1">1</a></sup></p></div>
+      <div><div class="k">More with less</div><div class="v">40%+</div><p>lower inspection operating cost<sup><a href="#fn1">1</a></sup></p></div>
+      <div><div class="k">Faster results</div><div class="v">65%+</div><p>faster fault identification<sup><a href="#fn1">1</a></sup></p></div>
+    </div>
+    <p class="fine" id="fn1"><sup>1</sup> Aptics estimates from the team's operating experience and internal modelling. Not a forecast of results at Lilyvale.</p>
+    <div class="eyebrow" style="margin-top:32px">The team</div>
+    <div class="team">
+      <div><img src="team-phillip-wagstaff.png" alt="Phillip Wagstaff" loading="lazy"><b>Phillip Wagstaff</b><span>Head of Commercial · your contact</span></div>
+      <div><img src="team-jonathan-green.png" alt="Jonathan Green" loading="lazy"><b>Jonathan Green</b><span>Founder &amp; Director · commercial and finance</span></div>
+      <div><img src="team-steven-ducat.png" alt="Steven Ducat" loading="lazy"><b>Steven Ducat</b><span>Founder &amp; Director · hardware and software</span></div>
+      <div><img src="team-bella-poll.png" alt="Bella Poll" loading="lazy"><b>Bella Poll</b><span>Associate</span></div>
+      <div><img src="team-dutliff-boshoff.png" alt="Dutliff Boshoff" loading="lazy"><b>Dutliff Boshoff</b><span>Data and Analytics Lead</span></div>
+      <div><img src="team-laurence-gonano.png" alt="Laurence Gonano" loading="lazy"><b>Laurence Gonano</b><span>Functional Safety Engineer</span></div>
+      <div><img src="team-samuel-wood.png" alt="Samuel Wood" loading="lazy"><b>Samuel Wood</b><span>Field Deployment Engineer</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="accept" id="accept">
+  <div class="wrap">
+    <h2>Take the repowering forward</h2>
+    <p>Choose a step under Commercials and send the prepared email. Aptics will come back with dates and the paperwork.</p>
+    <div class="sel noprint"><div class="k">Selected step</div><div id="sel">None yet. Choose a step under Commercials.</div></div>
+    <a class="btn dk noprint" id="mailbtn" href="mailto:phillip@aptics.energy?subject=Lilyvale%20Solar%20Farm%3A%20next%20steps">Email Aptics</a>
+    <p class="contact"><b>Phillip Wagstaff</b>, Head of Commercial, Aptics · +61 478 877 779 · <a href="mailto:phillip@aptics.energy">phillip@aptics.energy</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="aptics-full-lockup-color.png" alt="Aptics, Adaptive Cognition">
+    <p>Commercial in Confidence. Prepared for FRV Australia by Aptics Aus Pty Ltd (ABN 38 701 578 207). Valid until 30 December 2026 and not binding until a contract is signed. Prices in Australian dollars, excluding GST. Example imagery is from other sites. aptics.energy</p>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  var nav=$("#nav");
+  addEventListener("scroll",function(){nav.classList.toggle("on",scrollY>innerHeight*.5);},{passive:true});
+  var NAMES={"A":"Baseline A: pilot on the 5 MW block next to the site office (thermal, visual and mapping), $12,500 AUD excl. GST, credited in full against the full-site baseline if FRV proceeds within 30 days of the report","B":"Baseline B: the pilot scope on further blocks chosen by FRV, at $2,500 AUD excl. GST per MW (5 MW minimum), credited on the same basis","C":"Baseline C: full-site baseline of the 126 MWp (site map, digital twin and repowering business case), at a subsidised price to be agreed","D":"the repowering partnership: a discussion of terms"};
+  function pick(k){
+    $("#sel").textContent=NAMES[k].charAt(0).toUpperCase()+NAMES[k].slice(1);
+    var subj="Lilyvale Solar Farm repowering: "+(k==="D"?"partnership discussion":"Baseline "+k);
+    var body="Hi Phillip,\n\nFRV would like to proceed with "+NAMES[k]+" for Lilyvale Solar Farm, as set out in the Aptics proposal of 8 December 2026.\n\nSite contact for dates: \n\nKind regards,\n";
+    $("#mailbtn").href="mailto:phillip@aptics.energy?cc=jonathan@aptics.energy&subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+  }
+  document.querySelectorAll('input[name="opt"]').forEach(function(r){
+    r.addEventListener("change",function(){pick(r.value);});
+    if(r.checked)pick(r.value);
+  });
+})();
+</script>
+<script>
+(function(){
+  var SALT="c3d9b73aaa0234b3";
+  var KEYHASH="30abfba285e899a604be6db36e2eb3af7404ab4a8078cba29f84a57b8672a9fd";
+  var DOMAINS=["frv.com","aptics.energy"];
+  var KEY_B64="TElMWVZBTEUtMTIyNg==";
+  var g=function(id){return document.getElementById(id);};
+  function sha256(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){
+    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");});}
+  function unlock(){g("gate").classList.add("hidden");g("page").classList.remove("hidden");
+    try{sessionStorage.setItem("aptics_lilyvale_unlocked","1");}catch(e){}
+    window.scrollTo(0,0);window.dispatchEvent(new Event("scroll"));}
+  function tryKey(k,silent){return sha256(SALT+"|"+String(k||"").trim().toUpperCase()).then(function(h){
+    if(h===KEYHASH){unlock();return true;}
+    if(!silent)g("g-msg").textContent="That key doesn't match. Check your invitation link.";return false;});}
+  function autofill(){var d=((g("g-email").value||"").trim().toLowerCase().split("@")[1]||"");
+    if(d&&DOMAINS.indexOf(d)>=0){g("g-key").value=atob(KEY_B64);g("g-msg").textContent="Access code filled from your invitation.";}}
+  var urlKey=new URLSearchParams(location.search).get("key");
+  if(urlKey)g("g-key").value=urlKey.toUpperCase();
+  var done=false;try{done=sessionStorage.getItem("aptics_lilyvale_unlocked")==="1";}catch(e){}
+  if(done)unlock();else if(urlKey)tryKey(urlKey,true);
+  ["input","change","blur"].forEach(function(ev){g("g-email").addEventListener(ev,autofill);});
+  g("g-go").addEventListener("click",function(){tryKey(g("g-key").value,false);});
+  g("g-key").addEventListener("keydown",function(e){if(e.key==="Enter")tryKey(g("g-key").value,false);});
+})();
+</script>
+</body>
+</html>
