@@ -257,13 +257,14 @@ footer img{width:160px;height:auto;flex:none}
 
 /* steps + chips */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.steps.six{grid-template-columns:repeat(3,1fr)}
 .steps div{background:var(--t1);border:1px solid var(--t2);border-top:4px solid var(--pine);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.45}
 .steps b{display:block;color:var(--pine);font-size:16px;margin-bottom:4px}
 .tbc{display:inline-block;background:#FFE58A;color:#3A3000;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.6;vertical-align:middle}
 .card .p{overflow-wrap:anywhere}
 .steps.three,.opts.three{grid-template-columns:repeat(3,1fr)}
 @media screen and (max-width:900px){.steps,.steps.three,.opts.three{grid-template-columns:1fr}}
-@media print{.steps div{break-inside:avoid}.steps{grid-template-columns:repeat(5,1fr)}.steps.three{grid-template-columns:repeat(3,1fr)}}
+@media print{.steps div{break-inside:avoid}.steps{grid-template-columns:repeat(5,1fr)}.steps.three,.steps.six{grid-template-columns:repeat(3,1fr)}}
 @media screen and (max-width:900px){
   .badge.ph{display:none}
   .wrap{padding:0 20px} section{padding:56px 0}
@@ -439,12 +440,13 @@ footer img{width:160px;height:auto;flex:none}
   <div class="wrap">
     <h2><span class="no">03</span>How the repowering works</h2>
     <p>Two phases: build the plan together, then finance and deliver it. Each stage decides whether the next goes ahead.</p>
-    <div class="steps">
-      <div><b>1. Measure</b><span>A full under-panel scan, thermal and visual, merged with FRV's walk-down data.</span></div>
-      <div><b>2. Plan</b><span>Block by block: harvest, replace or repower, the yield each could recover, and what it costs.</span></div>
-      <div><b>3. Present</b><span>FRV presents the plan, partnership terms and gain share to the SPV's shareholders for approval.</span></div>
-      <div><b>4. Finance and repower</b><span>Aptics sources, finances and installs the hardware, block by block, around generation.</span></div>
-      <div><b>5. Operate and share</b><span>A resident rover fleet runs repeat O&amp;M; the generation gain is measured against the baseline and shared.</span></div>
+    <div class="steps six">
+      <div><b>1. Approve and share data</b><span>FRV approves the under-panel scan and shares drawings, string layout, walk-down data and metered export at the grid connection.</span></div>
+      <div><b>2. Measure</b><span>A full under-panel scan, thermal and visual, merged with FRV's walk-down data. Findings within two weeks; an optional pilot block can come first.</span></div>
+      <div><b>3. Plan</b><span>Block by block: harvest, replace or repower, the yield each could recover, and what it costs.</span></div>
+      <div><b>4. Present</b><span>FRV presents the plan, partnership terms and gain share to the SPV's shareholders for approval.</span></div>
+      <div><b>5. Finance and repower</b><span>Aptics sources, finances and installs the hardware, block by block, around generation.</span></div>
+      <div><b>6. Operate and share</b><span>A resident rover fleet runs repeat O&amp;M; the generation gain is measured against the baseline and shared.</span></div>
     </div>
   </div>
 </section>
@@ -501,7 +503,7 @@ footer img{width:160px;height:auto;flex:none}
     <form class="opts three" id="opts" onsubmit="return false">
       <label class="opt resi"><input type="radio" name="opt" value="P" checked><div class="card"><span class="badge">The proposal</span><span class="k">1 · Repowering plan</span><span class="p">Cost shared</span><span class="g">Largely funded by Aptics · <span class="tbc">FRV share to be confirmed</span></span><span class="s">Full under-panel scan of all 126 MWp and a 12-month energy baseline from your grid connection data, merged into a block-by-block repowering plan ready for the SPV's shareholders.</span><span class="left"><b>Built together</b> with your team</span></div></label><label class="opt resi"><input type="radio" name="opt" value="F"><div class="card"><span class="badge">Then</span><span class="k">2 · Financed repowering</span><span class="p">Aptics-financed</span><span class="g">Terms agreed with FRV</span><span class="s">Hardware, installation and O&amp;M automation financed largely by Aptics, with the generation gain shared.</span><span class="left"><b>Sized</b> from the plan</span></div></label><label class="opt"><input type="radio" name="opt" value="T"><div class="card"><span class="badge ph">&nbsp;</span><span class="k">Optional · Pilot block</span><span class="p">$62,500</span><span class="g">AUD excl. GST · 25 MW at $2,500 per MW</span><span class="s">See the data on a 25 MW block, chosen with your site team, before committing to the plan.</span><span class="left"><b>Credited in full</b> against the plan if FRV proceeds within 30 days of the report</span></div></label>
     </form>
-    <p class="fine">All prices in AUD, excluding GST. FRV's share of the cost of building the plan is agreed before work starts. The pilot is a fixed price; further blocks can be added at $2,500 per MW. The financed repowering is not priced here and binds no one until a separate agreement is signed. Mobilisation <span class="tbc">to be confirmed</span>.</p>
+    <p class="fine">All prices in AUD, excluding GST. FRV's share of the cost of building the plan is agreed before work starts. The pilot is a fixed price; further blocks can be added at $2,500 per MW. The financed repowering is not priced here and binds no one until a separate agreement is signed.</p>
   </div>
 </section>
 
@@ -519,14 +521,7 @@ footer img{width:160px;height:auto;flex:none}
     </div>
     <p class="tlsel noprint" id="tlsel"></p>
     <p class="tlnote">Weeks from FRV's go-ahead. The two-week reporting and the pilot's 30-day window are set; other durations are indicative and will be agreed with the site team. If FRV starts with the pilot, the plan follows it.</p>
-    <div class="steps" style="margin-top:28px">
-      <div><b>Now</b><span>FRV approves the under-panel scan and shares drawings, string layout, walk-down data and metered export at the grid connection.</span></div>
-      <div><b>Measure</b><span>Full under-panel scan, thermal and visual, findings within two weeks. An optional pilot block can come first.</span></div>
-      <div><b>Plan</b><span>Block by block: harvest, replace or repower, the yield each could recover and what it costs.</span></div>
-      <div><b>Present</b><span>FRV presents the plan, partnership terms and gain share to the SPV's shareholders.</span></div>
-      <div><b>Finance, repower and share</b><span>Aptics sources, finances and installs the hardware; a resident fleet runs repeat O&amp;M and the gain is shared.</span></div>
-    </div>
-  </div>
+      </div>
 </section>
 
 
@@ -534,10 +529,10 @@ footer img{width:160px;height:auto;flex:none}
 <section id="about">
   <div class="wrap">
     <h2><span class="no">08</span>Who's behind the plan</h2>
-    <p>Aptics combines solar manufacturing with solar operations. Its hardware comes through SPD Energy, the Foshan manufacturing business of co-founder and CTO Steven Ducat, so Aptics can source and finance a repowering itself. The team has owned, operated and commissioned solar farms, and builds its own ground rovers at SPD's factory.</p>
+    <p>Aptics combines solar manufacturing with solar operations. Its hardware comes through SPD Energy in Foshan, whose founder and CEO, Steven Ducat, is also Aptics' co-founder and CTO, so Aptics can source and finance a repowering itself. The team has owned, operated and commissioned solar farms, and builds its own ground rovers at SPD's factory.</p>
     <div class="facts3">
-      <div><div class="k">Module volume</div><div class="v">~8 GW</div><p>panels exported through SPD's facilities</p></div>
-      <div><div class="k">Hardware lead</div><div class="v">Steven Ducat</div><p>Aptics co-founder and CTO, runs SPD Energy in Foshan</p></div>
+      <div><div class="k">Module volume</div><div class="v">~8 GW</div><p>panels exported annually through SPD's facilities</p></div>
+      <div><div class="k">SPD Energy</div><div class="v">Steven Ducat</div><p>Founder and CEO</p></div>
     </div>
     <div class="missions">
       <div class="mc"><span class="tag">Track record</span><h3>Power electronics and switchgear</h3>
